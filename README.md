@@ -1,4 +1,4 @@
-# 🧘‍♂️ ZenPocket: Your Premium Personal Finance Companion
+# ZenPocket: Premium Personal Finance Companion
 
 ZenPocket is a high-performance, minimalist personal finance application designed to turn raw data into meaningful financial stories. Built with **Flutter** and **Riverpod**, it focuses on a clutter-free "Zen" experience while providing powerful analytical tools.
 
