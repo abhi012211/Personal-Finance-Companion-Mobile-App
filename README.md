@@ -54,8 +54,8 @@ ZenPocket is a high-performance, minimalist personal finance application designe
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/vaishnavigupta/assignment-zorvyn.git
-   cd assignment-zorvyn
+   git clone https://github.com/abhi012211/Personal-Finance-Companion-Mobile-App.git
+   cd Personal-Finance-Companion-Mobile-App
    ```
 
 2. **Install dependencies:**
