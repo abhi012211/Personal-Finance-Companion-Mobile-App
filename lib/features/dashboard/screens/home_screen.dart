@@ -72,7 +72,7 @@ class HomeScreen extends ConsumerWidget {
               _buildSectionHeader(
                 context, 
                 'Recent Transactions', 
-                () => ref.read(navigationIndexProvider.notifier).state = 1,
+                () => ref.read(navigationProvider.notifier).setIndex(1),
               ),
               const SizedBox(height: 16),
               _buildRecentTransactions(context, ref, settings.currencySymbol),
