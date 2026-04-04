@@ -31,6 +31,13 @@ subprojects {
             } catch (e: Exception) {
                 // Fallback for older Gradle versions or instances where the method doesn't exist
             }
+
+            try {
+                val setCompileSdkVersionMethod = android.javaClass.getMethod("setCompileSdkVersion", Int::class.javaPrimitiveType)
+                setCompileSdkVersionMethod.invoke(android, 35)
+            } catch (e: Exception) {
+                // Fallback
+            }
         }
     }
 }

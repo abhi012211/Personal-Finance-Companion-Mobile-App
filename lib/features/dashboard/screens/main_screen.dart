@@ -14,7 +14,7 @@ class MainScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedIndex = ref.watch(navigationIndexProvider);
+    final selectedIndex = ref.watch(navigationProvider);
 
     final List<Widget> screens = [
       const HomeScreen(),
@@ -24,29 +24,42 @@ class MainScreen extends ConsumerWidget {
       const SettingsScreen(),
     ];
 
-    return Scaffold(
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 300),
-        switchInCurve: Curves.easeInOut,
-        switchOutCurve: Curves.easeInOut,
-        transitionBuilder: (Widget child, Animation<double> animation) {
-          return FadeTransition(
-            opacity: animation,
-            child: SlideTransition(
-              position: Tween<Offset>(
-                begin: const Offset(0.05, 0),
-                end: Offset.zero,
-              ).animate(animation),
-              child: child,
-            ),
-          );
-        },
-        child: Container(
-          key: ValueKey<int>(selectedIndex),
-          child: screens[selectedIndex],
+    return PopScope(
+      canPop: !ref.read(navigationProvider.notifier).canPop,
+      onPopInvoked: (didPop) {
+        if (didPop) return;
+        
+        // Try to go back in history
+        final handled = ref.read(navigationProvider.notifier).goBack();
+        if (!handled) {
+          // If not handled (shouldn't happen with canPop logic, but as safeguard), 
+          // we could potentially exit or do nothing
+        }
+      },
+      child: Scaffold(
+        body: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          switchInCurve: Curves.easeInOut,
+          switchOutCurve: Curves.easeInOut,
+          transitionBuilder: (Widget child, Animation<double> animation) {
+            return FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0.05, 0),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              ),
+            );
+          },
+          child: Container(
+            key: ValueKey<int>(selectedIndex),
+            child: screens[selectedIndex],
+          ),
         ),
+        bottomNavigationBar: _buildBottomNav(context, ref, selectedIndex),
       ),
-      bottomNavigationBar: _buildBottomNav(context, ref, selectedIndex),
     );
   }
 
@@ -70,7 +83,7 @@ class MainScreen extends ConsumerWidget {
 
   Widget _buildNavItem(WidgetRef ref, IconData icon, String label, int index, bool isActive) {
     return InkWell(
-      onTap: () => ref.read(navigationIndexProvider.notifier).state = index,
+      onTap: () => ref.read(navigationProvider.notifier).setIndex(index),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
         child: Column(
